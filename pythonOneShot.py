@@ -171,3 +171,210 @@ there are three types of argument
 # hello("bharat")     #it gives bharat
 # hello()          #it gives the default argument 
 
+'''
+data structure :
+    there are four types of inbulit data structure
+        1. list 
+        2. tuple
+        3. set
+        4. dictionry
+    Custom data structure :
+        stack 
+        queue
+        linked list 
+        graph etc.
+    
+        
+    List -> mutable, ordered(can be accssed by the index), hetrogenous, contains duplicate
+    tuple -> Imutable, ordered(can be accssed by the index), hetrogenous, contains duplicate
+    Set->   mutable, unordered(can not be accssed by the index), hetrogenous, not contains duplicate
+    Dictionry ->   mutable, ordered(can be accssed by the index), hetrogenous, key must be unique
+
+'''
+
+# ##<----------------------- List ------------------------------->
+
+# fruits = ["apple", "banana", "cherry", 30]     #defined using []
+
+# # it treverse over the list and i stores the value of element for each iteration
+# for i in fruits:
+#     print(i)
+
+# print(fruits[3])
+# print(fruits[2])
+
+# fruits[3] = "papaya"    #mutable
+# print(fruits)    #prints the whole list
+
+# fruits.append("grapes")   #add this element in the list
+# print(fruits) 
+
+# fruits.insert(2, "mango")  #add mango in the second index
+# print(fruits) 
+
+# fruits.extend(["peach", "lichi", "lemon"])  #add multiple elements at the end
+# print(fruits)
+
+# fruits.remove("papaya") #remove the first occurance of "papaya"
+# print(fruits)
+
+# popped_item = fruits.pop(2) #it returns the element from 2nd index of the list and remove it from the list
+# print("we popped :---->",popped_item)
+# print(fruits)
+
+# index = fruits.index("lemon")  #returns the index number of "lemon"
+# print(index)
+
+# count = fruits.count("grapes") #counts the number of occurences of "grapes"
+# print(count)
+
+
+# fruits.sort()     #sort the list in assending order
+# print(fruits)   
+
+# fruits.reverse()  #reverse the list order
+# print(fruits)
+
+# new_fruits = fruits.copy()  #creates a copy of fruit
+# print(new_fruits)
+
+# new_fruits.clear() #remove all the elements from the list
+# print(new_fruits)
+
+# ##<----------------------- Tuples ------------------------------->
+
+# t = ("hello", "hi", "kya haal", "bus sab badiya")
+
+# # it treverse over the tuple and i stores the value of element for each iteration
+# for i in t:
+#     print(i)
+
+# index = t.index("hi")  #tells the index of "hi"
+# count = t.count("hello") #conut the occurences of "hello"
+
+# print(index , count)
+# # tuple have only these two methods
+
+# ##<----------------------- Sets ------------------------------->
+
+# s= {1, 2, 3, "bharat"}
+
+# print(s)
+
+# # it treverse over the tuple and i stores the value of element for each iteration
+# for i in s:
+#     print(i)
+
+# s.add(5)  #adds 5 to the set
+# print(s)
+
+# s.remove(2) #remove 2 from the set, but if there is no 2 in the set then it will give an error
+# print(s)
+
+# s.discard(3) #if present then delete otherwise no problem
+# print(s)
+
+# popedElemnt = s.pop()   #return random element
+# print(popedElemnt)
+
+# s.clear #remove all elements from the set
+# print(s)
+
+# Set operations
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 7, 9}
+
+#union
+# union_set = a.union(b)
+# print(union_set)
+# print(a | b)   #also do union
+
+# #intersection
+# intersection_set = a.intersection(b)
+# print(intersection_set)
+# print(a & b)   #also do intersection
+
+# #difference
+# difference_set = a.difference(b)
+# print(difference_set)
+# print(a - b)    #also do the difference
+
+# #symmetric diffrence
+# symmetric_diff = a.symmetric_difference(b)
+# print(symmetric_diff)
+# print(a ^ b)    #also do the symmetric diffrence
+
+#dictionary
+# (key : value pair)
+student = {"name" : "john", "age":20}
+print(student["name"])
+
+# student["name"] = "bharat"   #updating the value
+# student["address"] = "almora"  #creating new key and value
+# print(student)
+# del student["address"]     #deletes the student address key and value
+# print(student)
+
+# #default loop is set on keys but we can set it to values
+
+# for i in student:
+#     print(i)            #give keys only
+ 
+# for i in student:
+#     print(i, ":", student[i])       #give both key and value
+
+# #dicName[key]  --> gives the value of this key
+
+
+# # help(dict)  #you can check all reated functions
+
+
+###### -->>>> deeply copy
+
+##similarly the deep copy and shallow copy concept work in dictionry
+
+
+# #merging two dictionry
+
+# d1 = {10:100, 20:200, 40:300}
+# d2 = {40:400, 50:500, 60:600}
+
+# for i in d2:
+#     d1[i] = d2[i]
+
+# print(d1)
+
+##sum all the values in the dictionry
+# d1 = {10:100, 20:200, 40:300}
+
+# sum =0
+# for i in d1:
+#     sum += d1[i]
+
+# print(sum) 
+
+##find occurance of each digit in a list 
+
+# a =[1,1,1,1,1,2,3,3,2,2,3,3,34,4,5,6,66,6,8,6,6,6,6]
+
+# d={}   #an empty dictionry
+# for i in a:
+#     if i in d.keys():           #tells if there is such key in 'd' which is similar to i
+#         d[i] += 1
+#     else:
+#         d[i] = 1
+
+# print(d)
+
+# #merging two dictionry by adding values of common keys
+
+d1 = {10:100, 20:200, 40:300}
+d2 = {40:400, 50:500, 60:600}
+
+for i in d2:
+    if i in d1.keys():
+        d1[i] += d2[i]
+    else:
+        d1[i] = d2[i]
+
+print(d1)
