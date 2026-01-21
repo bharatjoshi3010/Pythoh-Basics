@@ -306,8 +306,8 @@ b = {3, 4, 5, 7, 9}
 
 #dictionary
 # (key : value pair)
-student = {"name" : "john", "age":20}
-print(student["name"])
+# student = {"name" : "john", "age":20}
+# print(student["name"])
 
 # student["name"] = "bharat"   #updating the value
 # student["address"] = "almora"  #creating new key and value
@@ -368,13 +368,94 @@ print(student["name"])
 
 # #merging two dictionry by adding values of common keys
 
-d1 = {10:100, 20:200, 40:300}
-d2 = {40:400, 50:500, 60:600}
+# d1 = {10:100, 20:200, 40:300}
+# d2 = {40:400, 50:500, 60:600}
 
-for i in d2:
-    if i in d1.keys():
-        d1[i] += d2[i]
-    else:
-        d1[i] = d2[i]
+# for i in d2:
+#     if i in d1.keys():
+#         d1[i] += d2[i]
+#     else:
+#         d1[i] = d2[i]
+# print(d1)
 
-print(d1)
+'''
+<-------------------------------------------Exception Handling--------------------------->
+syntax error 
+indentation error
+tab and space error
+
+these can't be handled 
+what can be handled are called "Exception".
+
+Exceptions:
+    unexpected events or errors that occurs during the execution of program.
+    {stops the program flow}
+
+    exception handling keywords:
+    try  -> Wrap the block of code that might cause an exception
+    except -> Handle the exception if it occurs
+    else -> Run code only if no exception occurs
+    finally -> run code no matter what, whether there's an exception or not
+    raise -> manually throw an exception
+
+'''
+# try:
+#     a = int(input("Tell your number :- "))
+#     print(10/a)
+
+# except Exception as err:                      #or we can directly write the name of the exception here
+#     print(f"Sorry there is an err called {err}")
+
+# else:                                       #ru only if no exception occurs
+#     print("Good there is no exception")
+
+# finally:
+#     print("no matter what mai to chalunga hi")
+
+# print("Program completed")
+
+##use of raise
+# age = int(input("tell your age :- "))
+# try: 
+#     if age<10 or age>18:
+#         raise ValueError("Your age must be between 10 or 18")      #so we raised this error by ourself
+#     else:
+#         print("Welcome to the club")
+# except Exception as err:
+#     print(f"an error occured {err}")
+
+# print("The club will start soonnnn.....")
+
+'''
+<-------------------------------------------File Handling--------------------------->
+
+we can perform CRUD operation in file..
+
+but at first we open it, and define the operation
+open('path of your file ', mode)   --> by using this function you can read the file anywhere 
+1 -> the default mode is 'r' read mode..
+2 -> 'w' wite mode
+3 -> 'a' append mode
+4 -> 'x' write mode (if file not exist then throws a error, not create a new file )
+
+
+'''
+
+# p = open('D:\Code\hello.txt')    #you can write the whole path here (and this will open in default read mode):
+# print(p.read())    #now it will print the whole file "hello.txt"
+
+# r =open("superman.txt", 'w')       #it will work for writing only, write if file exist and if not make a file with this name and then write on it.
+# #it will remove all the old data of file 
+# r.write(" Hello my name is gangadhar ")  
+# r.close()
+
+# # if you do not want to change old data, you just want to add some new lines then do append
+
+# s= open("appendaWala.txt", 'a')    #if file not found, append will make a new one
+# s.write(" mujhe baad mai append kiya")  
+# s.close
+
+
+
+# #default mode is read mode
+
