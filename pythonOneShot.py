@@ -459,3 +459,5 @@ open('path of your file ', mode)   --> by using this function you can read the f
 
 # #default mode is read mode
 
+""" now we are making a mini project on file handling"""
+
