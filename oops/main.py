@@ -17,77 +17,148 @@
     class -> blueprint for object, & have attributes and methods
 '''
 
-class Factory:
-    a = 12   #attribute
+# class Factory:
+#     a = 12   #attribute
  
-    def hello(self):   #Method
-        print("Hello habibi how are you ?")
+#     def hello(self):   #Method
+#         print("Hello habibi how are you ?")
 
-    print("Hello baby how are you? Are you happy with me ?")   #this line is outside the mehtod so it will run only once when the program is executed
+#     print("Hello baby how are you? Are you happy with me ?")   #this line is outside the mehtod so it will run only once when the program is executed
 
-#We can access these class attributes and the methods through the class
-# accessing a attribute  -> className().attributeName
-print(Factory().a)
+# #We can access these class attributes and the methods through the class
+# # accessing a attribute  -> className().attributeName
+# print(Factory().a)
 
-#accessing a method -> className().methodName()
-Factory().hello()
+# #accessing a method -> className().methodName()
+# Factory().hello()
 
 
-#objects -> these are instances of the class and these have all the powers similar to class
+# #objects -> these are instances of the class and these have all the powers similar to class
 
-obj =  Factory()
-print("Accessing attribute through the object : ", obj.a)
-print("Accessing methods through the object : ")
-obj.hello()
+# obj =  Factory()
+# print("Accessing attribute through the object : ", obj.a)
+# print("Accessing methods through the object : ")
+# obj.hello()
 
-#we can make any number of objects for the class 
+# #we can make any number of objects for the class 
 
-obj2 = Factory()
+# obj2 = Factory()
 
-class student:
-    #the function starting with the __ (double underscore) is called dendraite function.
-    def __init__(self, name, course, age):     #its is a constructor
-        self.name = name 
-        self.course = course
-        self.age = age
+# class student:
+#     #the function starting with the __ (double underscore) is called dendraite function.
+#     def __init__(self, name, course, age):     #its is a constructor
+#         self.name = name 
+#         self.course = course
+#         self.age = age
+    
+#     def show(self):
+#         print(f"Your object details are {self.name}, {self.course}, {self.age}")
+
+# '''
+# this self refer to the memory location of the object, and by this memory location we can refer the internal attributes, like we did above.
+# '''
+
+# objStudent = student("Bharat", "MCA", 23)
+# objStudent.show()
+
+
+# #-------------------->Types of attributes and methods<-----------------------------
+# class Animal:
+#     name = "lion"   #class attribute
+#     #when we make a attribute using self then it is called instanse attribute
+
+#     def __init__(self, age):
+#         self.age = age #instance attribute
+
+#     def show(self):    #instance method, because we make it using 'self'
+#         print("how are you")
+    
+#     #class method -> works with the class
+    
+#     @classmethod                #it is a decorater
+#     def hello(cls):                 #this cls will target the class location
+#         print("How are you brother")    #we cant access the class attributes from here
+
+#     #static method -> dont target class or object, its a simple method, require zero argument
+
+#     @staticmethod     #decorater
+#     def staticHuji():
+#         print("This is a static method")
+    
+
+# #calling these functions 
+# obj = Animal(25)
+# obj.show()  #calling instance method
+# obj.hello()  #callling class method
+# obj.staticHuji() #calling static method
+
+#Four pillars of OOPS
+    #Encapsulation
+    #Abstraction
+    #Polymorphism
+    #Inheritance
+
+#----> Inheritance
+class FactoryMumbai:    #parentClass / SuperClass
+    a = "I am an attribute mentioned inside FactoryMumbai"
+    def hello(self):
+        print("Hello I am a method inside FactoryMumbai")
+
+
+# class className(ParentClassName):     #syntax of inheritance (single level)
+class FactoryPune(FactoryMumbai):   #child class / subclass
+    pass
+
+obj = FactoryMumbai()
+obj2 = FactoryPune()
+
+obj2.hello()
+print(obj2.a)
+
+##constructor in inheritance:
+class Animal:
+    def __init__(self, name):
+        self.name = name
     
     def show(self):
-        print(f"Your object details are {self.name}, {self.course}, {self.age}")
+        print(f"hello my name is {self.name}")
 
-'''
-this self refer to the memory location of the object, and by this memory location we can refer the internal attributes, like we did above.
-'''
+class Human(Animal):
+    def __init__(self, name, age):
+        super().__init__(name)   #it will send these data to immediate parent class constructor
+        self.age = age
 
-objStudent = student("Bharat", "MCA", 23)
-objStudent.show()
+animal1 = Animal("lion")
+person1 = Human("Hello", 23)
+
+person1.show()
 
 
-#-------------------->Types of attributes and methods<-----------------------------
+
+
+# <---------------- Multiple inheritance -------------------------->
+
 class Animal:
-    name = "lion"   #class attribute
-    #when we make a attribute using self then it is called instanse attribute
+    def __init__(self, name):
+        self.name = name
 
-    def __init__(self, age):
-        self.age = age #instance attribute
+    def showAnimal(self):
+        print(f"Hello Animal {self.name}")
 
-    def show(self):    #instance method, because we make it using 'self'
-        print("how are you")
-    
-    #class method -> works with the class
-    
-    @classmethod                #it is a decorater
-    def hello(cls):                 #this cls will target the class location
-        print("How are you brother")    #we cant access the class attributes from here
+class Human:
+    def __init__(self, name, age):
+       self.name = name
+       self.age = age
 
-    #static method -> dont target class or object, its a simple method
+    def showHuman(self):
+        print(f"name of this human is {self.name}, {self.age}")
 
-    @staticmethod     #decorater
-    def staticHuji():
-        print("This is a static method")
-    
+# class className(ParentClass1Name, ParentClass2Name):     #syntax of inheritance (multiple inheritance)
+class Robots(Human, Animal):
+#In multiple inheritance the constructor function of first inherited class will run first (thats why we put 'human' here first) #its called method resolution order
+    name3 = "charlie123"
 
-#calling these functions 
-obj = Animal(25)
-obj.show()  #calling instance method
-obj.hello()  #callling class method
-obj.staticHuji() #calling static method
+objRobo = Robots('bharat', 23)
+objRobo.showHuman()
+objRobo.showAnimal()
+print(objRobo.name3)
