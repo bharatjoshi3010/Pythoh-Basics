@@ -99,66 +99,126 @@
     #Inheritance
 
 #----> Inheritance
-class FactoryMumbai:    #parentClass / SuperClass
-    a = "I am an attribute mentioned inside FactoryMumbai"
-    def hello(self):
-        print("Hello I am a method inside FactoryMumbai")
+# class FactoryMumbai:    #parentClass / SuperClass
+#     a = "I am an attribute mentioned inside FactoryMumbai"
+#     def hello(self):
+#         print("Hello I am a method inside FactoryMumbai")
 
 
-# class className(ParentClassName):     #syntax of inheritance (single level)
-class FactoryPune(FactoryMumbai):   #child class / subclass
-    pass
+# # class className(ParentClassName):     #syntax of inheritance (single level)
+# class FactoryPune(FactoryMumbai):   #child class / subclass
+#     pass
 
-obj = FactoryMumbai()
-obj2 = FactoryPune()
+# obj = FactoryMumbai()
+# obj2 = FactoryPune()
 
-obj2.hello()
-print(obj2.a)
+# obj2.hello()
+# print(obj2.a)
 
-##constructor in inheritance:
-class Animal:
-    def __init__(self, name):
-        self.name = name
+# ##constructor in inheritance:
+# class Animal:
+#     def __init__(self, name):
+#         self.name = name
     
-    def show(self):
-        print(f"hello my name is {self.name}")
+#     def show(self):
+#         print(f"hello my name is {self.name}")
 
-class Human(Animal):
-    def __init__(self, name, age):
-        super().__init__(name)   #it will send these data to immediate parent class constructor
-        self.age = age
+# class Human(Animal):
+#     def __init__(self, name, age):
+#         super().__init__(name)   #it will send these parameter to immediate parent class constructor
+#         self.age = age
 
-animal1 = Animal("lion")
-person1 = Human("Hello", 23)
+# animal1 = Animal("lion")
+# person1 = Human("Hello", 23)
 
-person1.show()
-
-
+# person1.show()
 
 
-# <---------------- Multiple inheritance -------------------------->
 
-class Animal:
-    def __init__(self, name):
-        self.name = name
 
-    def showAnimal(self):
-        print(f"Hello Animal {self.name}")
+# # <---------------- Multiple inheritance -------------------------->
 
-class Human:
-    def __init__(self, name, age):
-       self.name = name
-       self.age = age
+# class Animal:
+#     def __init__(self, name):
+#         self.name = name
 
-    def showHuman(self):
-        print(f"name of this human is {self.name}, {self.age}")
+#     def showAnimal(self):
+#         print(f"Hello Animal {self.name}")
 
-# class className(ParentClass1Name, ParentClass2Name):     #syntax of inheritance (multiple inheritance)
-class Robots(Human, Animal):
-#In multiple inheritance the constructor function of first inherited class will run first (thats why we put 'human' here first) #its called method resolution order
-    name3 = "charlie123"
+# class Human:
+#     def __init__(self, name, age):
+#        self.name = name
+#        self.age = age
 
-objRobo = Robots('bharat', 23)
-objRobo.showHuman()
-objRobo.showAnimal()
-print(objRobo.name3)
+#     def showHuman(self):
+#         print(f"name of this human is {self.name}, {self.age}")
+
+# # class className(ParentClass1Name, ParentClass2Name):     #syntax of inheritance (multiple inheritance)
+# class Robots(Human, Animal):
+# #In multiple inheritance the constructor function of first inherited class will run first (thats why we put 'human' here first) #its called method resolution order
+#     name3 = "charlie123"
+
+# objRobo = Robots('bharat', 23)
+# objRobo.showHuman()
+# objRobo.showAnimal()
+# print(objRobo.name3)
+
+
+# # <------ Multilevel Inheritance --------->
+
+# # factory -----> BhopalFactory ------> PuneFactory
+
+# class Factory:
+#     def __init__(self, material, zips):
+#         self.material = material
+#         self.zips = zips
+
+# class BhopalFactory(Factory):
+#     def __init__(self, material, zips, color):
+#         super().__init__(material, zips)
+#         self.color = color
+
+# class PuneFactory(BhopalFactory):
+#     def __init__(self, material, zips, color, pockets):
+#         super().__init__(material, zips, color)
+#         self.pockets = pockets
+
+# obj = PuneFactory("zinc", "gold", "pink", "4")
+# print(obj.color)
+# print(obj.material)
+# print(obj.pockets)
+# print(obj.zips)
+
+## <------ Hiearchical Inheritance --------->
+
+#         ------> BhopalFactory 
+#       /
+# factory
+#       \   
+#         ------> PuneFactory
+
+# class Factory:
+#     def __init__(self, material, zips):
+#         self.material = material
+#         self.zips = zips
+
+# class BhopalFactory(Factory):
+#     def __init__(self, material, zips, color):
+#         super().__init__(material, zips)
+#         self.color = color
+
+# class PuneFactory(Factory):
+#     def __init__(self, material, zips, pockets):
+#         super().__init__(material, zips)
+#         self.pockets = pockets
+
+
+# obj = PuneFactory("zinc", "gold", "4")
+# print(obj.material)
+# print(obj.pockets)
+# print(obj.zips)
+
+# obj2 = BhopalFactory("zinc", "gold", "PINK")
+# print(obj2.color)
+# print(obj2.material)
+# print(obj2.zips)
