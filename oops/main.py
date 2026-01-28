@@ -222,3 +222,43 @@
 # print(obj2.color)
 # print(obj2.material)
 # print(obj2.zips)
+
+
+# ----------------------> Polymorphism <-------------
+
+''' From two ways we can achieve polymorphism 
+1. Method Overriding
+2. Duck Typing : If it walk like a duck, quack like a duck then it is a duck
+'''
+
+# # Method Overriding
+
+# class Animal:
+#     def show(self):
+#         print("I am show of animal class")
+
+# class Human(Animal):
+#     def show(self):
+#         print("I am show of human class")
+
+# obj = Human()
+# obj.show()   #it will run show of "Human" class because we overrided the method there
+
+
+# #Duck Typing
+
+# class Animal:
+#     def show(self):
+#         print("I am showing")
+
+# class Human:
+#     def show(self):
+#         print("Mai nahi dikhaunga")
+
+# obj = Animal()
+# obj2 = Human()
+
+# obj.show()          #it will call his own show method
+# obj2.show()            #and it will also call his own show method
+
+# # soo calling the own function by the object is called duck typing
