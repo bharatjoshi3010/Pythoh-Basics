@@ -262,3 +262,118 @@
 # obj2.show()            #and it will also call his own show method
 
 # # soo calling the own function by the object is called duck typing
+
+
+# -------------->Encapsulation<-----------------------
+
+"""
+>Public attributes and methods  : Accessed by obj and inherited class(with help of super)
+>Protected Attributes and methods : No perticuar work, it is just used to tell programmer that it supposed to be protected (use _ in front of the name)
+>Private Attributes and Methods : can't used by obj and subclass(use __ (double underscore) in front of the name). We can access it inside the class(className.__privateAttributeOrMethod)
+
+"""
+# #public access --> All the programs above are in public access
+
+# class Cars:
+#     a = "toyota"
+#     def show(self):
+#         print(Cars.a)
+
+# class Suv(Cars):
+#     def showw(self):
+#         print(Cars.a)
+
+# obj = Suv()
+# obj.showw()
+
+# #protected Access --> similar to the public 
+
+# class Cars:
+#     _a = "toyota"
+#     def show(self):
+#         print(Cars._a)
+
+# class Suv(Cars):
+#     def showw(self):
+#         print(Cars._a)
+
+# obj = Suv()
+# obj.showw()
+
+
+# # Private access
+# class Factory:
+#     __a = "pune"     #private attribute
+
+#     def __maiHuPrivate(self):
+#         print("Mai private hun")
+#     def show(self):
+#         Factory.__maiHuPrivate(self)
+#         print(Factory.__a)
+
+# obj = Factory()
+# obj.show()
+
+
+# ##All in one
+
+# class Demo:
+#     def __init__(self):
+#         self.name = "Public Member"
+#         self._age = 21
+#         self.__salary = 50000
+
+#     def show(self): 
+#         print("Inside the class : ")
+#         print("Public : ", self.name)
+#         print("Protected : ", self._age)
+#         print("Private : ", self.__salary)
+
+# obj = Demo()
+# obj.show()
+
+# #--------------------->Abstraction<-----------------
+
+# from abc import ABC, abstractmethod    #must for abstraction
+
+# class abstract(ABC):
+#     @abstractmethod
+#     def perimeter(self):
+#         pass
+
+#     @abstractmethod
+#     def area(self):
+#         pass
+
+# class Square(abstract):
+#     def __init__(self, side):
+#         self.side = side
+    
+#     def perimeter(self):
+#         print(self.side * 4)
+    
+#     def area(self):
+#         print(self.side * self.side)
+
+
+# class Circle(abstract):
+#     def __init__(self, radius):
+#         self.radius = radius
+    
+#     def perimeter(self):
+#         print(self.radius * 2 * 3.14)
+    
+#     def area(self):
+#         print(self.radius * self.radius* 3.14)
+
+# obj = Circle(7)
+# obj2 = Square(12)
+
+# obj2.perimeter()
+# obj2.area()
+
+# obj.perimeter()
+# obj.area()
+
+## OOPs Completed 
+
