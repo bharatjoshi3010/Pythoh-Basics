@@ -377,3 +377,29 @@
 
 ## OOPs Completed 
 
+
+
+###----------------------->Dunder Methods<----------------
+
+"""
+We start and end dender methods with __(double underscore)
+--> They automatically get called when you perform certain actions on an object.
+
+->They help in customizing behaviour of class
+->Make your class objects behave like built-in data types like string list etc.
+
+
+--> __init__(self, ....) is also a dender method(used to create constructor)
+
+"""
+
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def __str__(self):                  #when we print the object it will give the return of this function
+        return f"hello how are you and you name is {self.name}"
+
+obj = Animal("lion")
+
+print(obj)    #if you print a obj without __str__ dender method then it will return the location of this obj
